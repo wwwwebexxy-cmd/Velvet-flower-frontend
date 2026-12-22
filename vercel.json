@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/backend/(.*)", "destination": "https://15.207.64.38/$1" },
+    { "source": "/((?!backend).*)", "destination": "/index.html" }
+  ]
+}

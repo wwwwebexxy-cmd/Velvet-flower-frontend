@@ -1,0 +1,790 @@
+/* Easy Time Curtains & Blinds theme layer.
+ * Palette: logo copper, espresso brown, warm ivory and sand.
+ * This file applies the Easy Time palette across shared storefront and account surfaces.
+ */
+:root {
+    --brand-espresso: #3B2115;
+    --brand-copper: #A64F1C;
+    --brand-copper-dark: #7B3515;
+    --brand-earth: #6D5040;
+    --brand-soft: #F5EADF;
+    --brand-line: #E2D0BD;
+    --brand-focus: rgba(166, 79, 28, .28);
+
+    --admin-ink: var(--brand-espresso);
+    --admin-muted: var(--brand-earth);
+    --admin-brand: var(--brand-copper);
+    --admin-brand-dark: var(--brand-copper-dark);
+    --admin-bg: var(--brand-soft);
+    --admin-line: var(--brand-line);
+    --admin-focus: var(--brand-focus);
+}
+
+body {
+    background: var(--brand-soft);
+    color: var(--brand-espresso);
+}
+
+h1,
+h2,
+h3,
+h4,
+.topbar-logo-link,
+.footer-column h3 {
+    font-family: "Montserrat", Inter, Arial, sans-serif;
+}
+
+/* Public navigation */
+.navbar,
+.navbar.scrolled,
+.nav_main {
+    background: var(--brand-white, #fff);
+    color: var(--brand-espresso);
+}
+
+.nav_main {
+    border-bottom: 1px solid var(--brand-line);
+    box-shadow: 0 4px 18px rgba(59, 33, 21, .06);
+}
+
+.nav_link,
+.nav_icon,
+.nav_toggle,
+.nav-icon-button,
+.mobile_bottom_item,
+.mobile-menu-link,
+.mobile-category-toggle {
+    color: var(--brand-espresso);
+}
+
+.nav_link:hover,
+.nav_link:focus-visible,
+.nav_link.active,
+.nav_link.nav_link.active,
+a.nav_link.active,
+.nav_icon:hover,
+.nav-icon-button:hover,
+.nav_toggle:hover,
+.mobile_bottom_item:hover,
+.mobile_bottom_item.active,
+.mobile-menu-link:hover,
+.mobile-menu-link:focus-visible,
+.mobile-menu-link.active,
+.mobile-category-toggle:hover {
+    color: var(--brand-copper) !important;
+}
+
+.nav_link::after {
+    background: var(--brand-copper) !important;
+}
+
+.cart span,
+.bottom_icon span {
+    background: var(--brand-copper);
+}
+
+.nav_search_input,
+.search_dropdown,
+.search-suggestions,
+.mega_menu,
+.mobile_menu,
+.mobile_bottom {
+    background: #fff;
+    border-color: var(--brand-line);
+}
+
+.nav_search_input:focus,
+.search_dropdown input:focus {
+    border-color: var(--brand-copper);
+    box-shadow: 0 0 0 3px var(--brand-focus);
+}
+
+.input_search_icon,
+.search_dropdown .input_search_icon,
+.mega_title,
+.mega_link:hover,
+.mega_link:focus-visible,
+.mobile_categories a:hover,
+.mobile_categories a:focus-visible,
+.mobile_categories a.active {
+    color: var(--brand-copper);
+}
+
+.mega_title,
+.mega_link,
+.mobile-menu-link,
+.mobile-submenu-link {
+    color: var(--brand-espresso);
+}
+
+.mega_link:hover,
+.mega_link:focus-visible,
+.mobile_categories a:hover,
+.mobile_categories a:focus-visible,
+.mobile_categories a.active {
+    background: #F3E7D8;
+}
+
+.mobile_bottom_item.active .mobile_bottom_icon,
+.mobile_bottom_item.active .bottom_icon {
+    background: #F3E7D8;
+    color: var(--brand-copper);
+}
+
+/* Generic footer fallback; the Easy Time footer sets its own higher-specificity surface. */
+.footer {
+    background: var(--brand-soft);
+    color: var(--brand-espresso);
+    border-top: 1px solid var(--brand-line);
+}
+
+.brand p,
+.footer-column ul li,
+.footer-column a {
+    color: var(--brand-earth);
+}
+
+.footer-column h3,
+.footer-column ul li:hover,
+.footer-column a:hover,
+.social-icons,
+.social-icons a {
+    color: var(--brand-copper);
+}
+
+.footer-column a:focus-visible {
+    outline-color: var(--brand-copper);
+}
+
+.payment-options span {
+    border-color: #B8D9C0;
+    color: var(--brand-espresso);
+}
+
+.copyright {
+    background: var(--brand-espresso);
+    color: rgba(255, 255, 255, .88);
+}
+
+/* Homepage surfaces and actions */
+.homepage-discovery,
+.homepage-state,
+.category-section-wrapper,
+.hero-page-wrapper {
+    background: #fff;
+}
+
+.homepage-section-eyebrow,
+.heritage-tag,
+.brand-showcase-eyebrow,
+.brand-showcase-card-content > span:first-child {
+    color: var(--brand-copper);
+}
+
+.homepage-benefit {
+    border-top-color: var(--brand-copper);
+}
+
+.homepage-benefit-icon,
+.speciality_icon {
+    color: var(--brand-copper);
+    background: #F3E7D8;
+}
+
+.homepage-state button,
+.shop-btn-premium:hover,
+.hero-page-wrapper .shop-btn-premium:hover,
+.hero-page-wrapper .shop-btn-premium:focus-visible,
+.hero-page-wrapper .shop-btn-premium:active {
+    background: var(--brand-copper);
+    border-color: var(--brand-copper);
+}
+
+.homepage-view-all:hover,
+.homepage-view-all:focus-visible {
+    background: var(--brand-espresso);
+    border-color: var(--brand-espresso);
+}
+
+.section-heritage,
+.brand-showcase {
+    background: var(--brand-soft);
+}
+
+/* About and enquiry pages share the same warm interior brand palette. */
+.about-modern-wrapper,
+.contact-page {
+    background-color: #fff;
+    color: var(--brand-espresso);
+}
+
+.about-modern-story,
+.about-human-values {
+    background-color: var(--brand-soft);
+}
+
+.about-modern-story::before,
+.about-human-values::before {
+    background-image: none;
+}
+
+.hero-eyebrow,
+.contact-tag,
+.info-box h4,
+.value-card h3,
+.quote-author {
+    color: var(--brand-copper);
+}
+
+.hero-display,
+.story-sticky h2,
+.values-header h2,
+.contact-header h1,
+.contact-info h2,
+.highlight-title {
+    color: var(--brand-espresso);
+}
+
+.hero-italic,
+.hero-subtext,
+.story-sticky p,
+.highlight-text,
+.values-header p,
+.value-card p,
+.contact-header p,
+.info-box p,
+.input-group label {
+    color: var(--brand-earth);
+}
+
+.hero-modern-btn,
+.whatsapp-btn {
+    background: var(--brand-copper);
+}
+
+.hero-modern-btn:hover,
+.whatsapp-btn:hover {
+    background: var(--brand-copper-dark);
+}
+
+.value-card,
+.contact-info,
+.contact-form {
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+}
+
+.about-modern-quote {
+    background: var(--brand-espresso);
+}
+
+.about-brand-image {
+    object-fit: contain !important;
+    background: #fff;
+    padding: 28px;
+}
+
+.heritage-brand-panel {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 40px;
+    background: #fff;
+    border: 1px solid var(--brand-line);
+    border-radius: 14px;
+}
+
+.heritage-brand-panel img {
+    width: min(100%, 420px);
+    height: auto;
+    display: block;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    background: #fff;
+    border-color: var(--brand-line);
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: var(--brand-copper);
+    box-shadow: 0 0 0 4px var(--brand-focus);
+}
+
+/* Authentication surfaces follow the same calm, factual visual system. */
+.login-container {
+    background: linear-gradient(135deg, var(--brand-soft), #F3E7D8);
+}
+
+.login-box {
+    border-color: var(--brand-line);
+    border-top-color: var(--brand-copper);
+    box-shadow: 0 15px 45px rgba(59, 33, 21, .12);
+}
+
+.auth-header h1 {
+    color: var(--brand-espresso);
+}
+
+.auth-header p,
+.login-box .input-group label {
+    color: var(--brand-earth);
+}
+
+.login-box .input-group input:focus {
+    border-color: var(--brand-copper);
+    box-shadow: 0 0 0 3px var(--brand-focus);
+}
+
+.login-btn {
+    background: var(--brand-copper);
+}
+
+.login-btn:hover {
+    background: var(--brand-copper-dark);
+}
+
+.forgot-link,
+.signup-link a {
+    color: var(--brand-copper) !important;
+}
+
+.forgot-link:hover,
+.signup-link a:hover {
+    color: var(--brand-copper-dark) !important;
+}
+
+.google-unavailable {
+    color: var(--brand-earth) !important;
+}
+
+/* Commerce, cart, checkout and order surfaces */
+.checkout-page,
+.life-line-checkout,
+.orders-page,
+.salePage-main,
+.catalog-container {
+    background: #fff;
+    color: var(--brand-espresso);
+}
+
+.order-summary,
+.Checkout_card,
+.life-line-checkout-card,
+.orders-list .order-product-entry {
+    background: #fff;
+    border-color: var(--brand-line);
+    box-shadow: 0 8px 24px rgba(59, 33, 21, .06);
+}
+
+.order-summary h2,
+.life-line-checkout-title,
+.life-line-card-header h2,
+.life-line-checkout-card h2,
+.orders-header h1,
+.product-details h4,
+.life-line-summary-details h4,
+.order-product-info h2 {
+    color: var(--brand-espresso);
+}
+
+.product-details p,
+.price-row,
+.life-line-checkout-subtitle,
+.life-line-address-info p,
+.life-line-payment-card p,
+.life-line-summary-details p,
+.life-line-summary-price,
+.life-line-summary-row,
+.orders-header p,
+.orders-count,
+.order-reference,
+.order-product-meta,
+.order-product-quantity {
+    color: var(--brand-earth);
+}
+
+.quantity-box button,
+.coupon button,
+.continue-btn,
+.life-line-add-address-btn,
+.life-line-checkout-btn,
+.product_count,
+.apply_btn {
+    background: var(--brand-copper);
+    border-color: var(--brand-copper);
+    color: #fff;
+}
+
+.quantity-box button:hover,
+.coupon button:hover,
+.continue-btn:hover,
+.life-line-add-address-btn:hover,
+.life-line-checkout-btn:hover,
+.product_count:hover,
+.product_count[aria-expanded="true"],
+.apply_btn:hover {
+    background: var(--brand-copper-dark);
+    border-color: var(--brand-copper-dark);
+}
+
+.cart_remove-btn,
+.total-row,
+.life-line-grand-total h2,
+.orders-count strong,
+.order-number,
+.order-total strong,
+.order-invoice-button svg,
+.orders-eyebrow {
+    color: var(--brand-copper);
+}
+
+.coupon input,
+.life-line-checkout-card,
+.life-line-address-card,
+.life-line-payment-card,
+.life-line-payment-option,
+.input-group input,
+.input-group select,
+.input-group textarea {
+    border-color: var(--brand-line);
+}
+
+.life-line-address-card:hover,
+.life-line-payment-option:hover,
+.life-line-payment-option.active {
+    border-color: var(--brand-copper);
+    background: #F7FBF8;
+}
+
+.life-line-address-card.active {
+    border-color: var(--brand-copper);
+    background: #F3E7D8;
+}
+
+.life-line-address-card input,
+.life-line-payment-option input {
+    accent-color: var(--brand-copper);
+}
+
+.life-line-empty-box,
+.orders-empty,
+.orders-state {
+    color: var(--brand-earth);
+    border-color: var(--brand-line);
+}
+
+.order-product-order-meta {
+    background: var(--brand-soft);
+    border-color: var(--brand-line);
+}
+
+.order-invoice-button,
+.orders-btn,
+.continue-shopping {
+    background: var(--brand-espresso);
+    color: #fff;
+}
+
+.order-invoice-button:hover:not(:disabled),
+.orders-btn:hover {
+    background: #2A160E;
+}
+
+.continue-shopping {
+    background: transparent;
+    color: var(--brand-copper);
+}
+
+.page_title,
+.product-category,
+.shop_filter_title,
+.filter_group label,
+.select-btn,
+.select-option,
+.new-price,
+.star-icon,
+.rating-val {
+    color: var(--brand-espresso);
+}
+
+.title_description,
+.shop_subcategory_item,
+.product-title,
+.product-variant-label {
+    color: var(--brand-earth);
+}
+
+.shop_category_filter,
+.shop_filter_box,
+.shop_category_list,
+.shop_subcategory_list,
+.shop_category_preview,
+.filter_sidebar {
+    background: var(--brand-soft);
+    border-color: var(--brand-line);
+}
+
+.shop_category_item:hover,
+.shop_category_active,
+.shop_subcategory_active {
+    background: var(--brand-copper);
+    color: #fff;
+}
+
+.shop_subcategory_item:hover {
+    background: var(--brand-espresso);
+    color: #fff;
+}
+
+.select-btn,
+.select-options {
+    background: #fff;
+    border-color: var(--brand-line);
+}
+
+.select-btn:hover,
+.select-btn:focus,
+.select-option:hover {
+    border-color: var(--brand-copper);
+    color: var(--brand-copper);
+}
+
+.select-option.active {
+    background: var(--brand-copper);
+    color: #fff;
+}
+
+.product_card:focus-visible {
+    outline-color: var(--brand-copper);
+}
+
+.badge,
+.offer-badge,
+.quick-add-bar,
+.page-num.active {
+    background: var(--brand-espresso);
+}
+
+.favorite_btn {
+    background: #fff;
+    color: var(--brand-earth);
+    border: 1px solid var(--brand-line);
+}
+
+.favorite_btn.active,
+.quick-add-bar:hover {
+    color: var(--brand-copper);
+}
+
+.page-num {
+    color: var(--brand-espresso);
+    border-color: var(--brand-line);
+}
+
+.payment-success-page {
+    background: var(--brand-soft);
+}
+
+.payment-success-card {
+    background: #fff;
+    border-top: 5px solid var(--brand-copper);
+}
+
+.payment-loader {
+    border-top-color: var(--brand-copper);
+}
+
+.payment-title,
+.info-row strong,
+.continue-shopping:hover {
+    color: var(--brand-espresso);
+}
+
+.orders-btn {
+    border: 0;
+}
+
+/* Hero/media overlays keep text readable against the Easy Time espresso palette. */
+.hero-split-layout {
+    background: var(--brand-soft);
+}
+
+.hero-overlay {
+    background: linear-gradient(90deg, rgba(59, 33, 21, .82) 0%, rgba(59, 33, 21, .42) 38%, rgba(59, 33, 21, .05) 72%);
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-subtitle,
+.hero-content {
+    color: #fff;
+}
+
+.hero-page-wrapper .shop-btn-premium {
+    border-color: rgba(255, 255, 255, .8);
+}
+
+/* Admin dashboard */
+.admin-app,
+.admin-shell,
+.unauthorized-page {
+    background: var(--brand-soft);
+    color: var(--brand-espresso);
+}
+
+.admin-sidebar,
+.admin-panel,
+.admin-stat-card,
+.admin-detail-card,
+.product-view-card,
+.product-tool-section,
+.orders-panel,
+.detail-page,
+.coming-soon,
+.edit-modal,
+.admin-modal,
+.product-editor-section {
+    background: #fff;
+    border-color: var(--brand-line);
+}
+
+.admin-brand,
+.admin-brand strong,
+.admin-topbar h1,
+.admin-page-header h2,
+.admin-modal-heading h3,
+.admin-detail-card h3,
+.admin-stat-card strong,
+.admin-panel-heading h3,
+.product-section-heading,
+.product-field,
+.admin-table td:first-child {
+    color: var(--brand-espresso);
+}
+
+.admin-brand-logo {
+    background: transparent;
+}
+
+.admin-nav-item,
+.admin-button.secondary,
+.admin-menu,
+.icon-button,
+.admin-pagination-actions button {
+    color: var(--brand-earth);
+}
+
+.admin-nav-item:hover,
+.admin-nav-item.active {
+    background: #F3E7D8;
+    color: var(--brand-copper);
+}
+
+.admin-button.primary,
+.export-button,
+.primary-button {
+    background: var(--brand-copper);
+}
+
+.admin-button.primary:hover,
+.export-button:hover,
+.primary-button:hover {
+    background: var(--brand-copper-dark);
+}
+
+.admin-stat-icon.orange,
+.admin-stat-icon.pink,
+.avatar.soft {
+    background: #F3E7D8;
+    color: var(--brand-copper);
+}
+
+.admin-stat-icon.blue {
+    background: #E7F0F8;
+    color: var(--brand-espresso);
+}
+
+.admin-stat-icon.purple {
+    background: #EEF2F6;
+    color: var(--brand-earth);
+}
+
+.admin-search:focus-within,
+.admin-select:focus-within,
+.admin-date:focus-within,
+.admin-form-field input:focus,
+.admin-form-field select:focus,
+.admin-form-field textarea:focus,
+.admin-modal input:focus {
+    border-color: var(--brand-copper);
+    box-shadow: 0 0 0 3px var(--brand-focus);
+}
+
+.admin-table th,
+.admin-filters,
+.order-filters {
+    background: var(--brand-soft);
+}
+
+.admin-table tbody tr:hover,
+.admin-table tbody tr:focus-visible,
+.table-wrap tbody tr:hover {
+    background: #F7FBF8;
+}
+
+.admin-table td,
+.admin-table th,
+.admin-panel-heading,
+.admin-table-wrap,
+.admin-sidebar-footer {
+    border-color: var(--brand-line);
+}
+
+.admin-panel-heading > svg,
+.admin-detail-card h3 svg,
+.admin-back-link,
+.admin-loading .spin,
+.order-link,
+.action-link {
+    color: var(--brand-copper);
+}
+
+.admin-brand-mark,
+.brand-mark,
+.avatar {
+    background: var(--brand-espresso);
+}
+
+.admin-brand-mark {
+    box-shadow: 0 7px 15px rgba(59, 33, 21, .16);
+}
+
+.admin-focus,
+:focus-visible {
+    outline-color: var(--brand-copper);
+}
+
+/* Legacy order-dashboard surfaces still use these shared variables. */
+.admin-shell {
+    --ink: var(--brand-espresso);
+    --muted: var(--brand-earth);
+    --line: var(--brand-line);
+    --soft: var(--brand-soft);
+    --accent: var(--brand-copper);
+    --accent-dark: var(--brand-copper-dark);
+}
+
+/* Keep an empty catalog informative when the independent database has no products yet. */
+.catalog-container .no-products {
+    color: var(--brand-earth) !important;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-radius: 14px;
+    margin: 0;
+    padding: 32px 20px !important;
+    text-align: center;
+}
