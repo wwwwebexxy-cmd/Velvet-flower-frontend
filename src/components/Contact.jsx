@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { COMPANY_NAME, CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, MAP_URL, SOCIAL_LINKS, WHATSAPP_NUMBER } from "../config/contact";
 
-export default function ContactUs() {
+export default function ContactUs({ embedded = false }) {
     const [message, setMessage] = useState("");
     const [name, setName] = useState("");
     function send(event) {
@@ -10,9 +10,11 @@ export default function ContactUs() {
         const text = `Hello Velvet Flowers, my name is ${name}.\n\n${message}`;
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
+    const Container = embedded ? "section" : "main";
     return (
-        <main className="velvet-inner-page">
-            <section className="velvet-page-intro"><span className="velvet-kicker">Get in touch</span><h1>Contact Us</h1><p>Reach the Velvet Flowers team in Dubai.</p></section>
+        <Container className={embedded ? "velvet-home-contact" : "velvet-inner-page"} id={embedded ? "contact" : undefined}>
+            {embedded ? <div className="velvet-section-heading velvet-home-contact-heading"><div><span className="velvet-kicker">Get in touch</span><h2>Contact Us</h2><p>Reach the Velvet Flowers team in Dubai.</p></div></div>
+                : <section className="velvet-page-intro"><span className="velvet-kicker">Get in touch</span><h1>Contact Us</h1><p>Reach the Velvet Flowers team in Dubai.</p></section>}
             <div className="velvet-contact-layout">
                 <section>
                     <h2>Visit &amp; connect</h2>
@@ -35,6 +37,6 @@ export default function ContactUs() {
                     <button className="velvet-button" type="submit">Continue on WhatsApp <FaWhatsapp aria-hidden="true" /></button>
                 </form>
             </div>
-        </main>
+        </Container>
     );
 }

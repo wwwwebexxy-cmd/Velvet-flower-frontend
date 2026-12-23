@@ -12,7 +12,7 @@ const links = [
     { label: "Collections", path: "/collections", menu: "collections" },
     { label: "New Arrivals", path: "/shop?sort=new" },
     { label: "About Us", path: "/about" },
-    { label: "Contact", path: "/contact" },
+    { label: "Contact", path: "/#contact" },
 ];
 
 export default function Navbar() {

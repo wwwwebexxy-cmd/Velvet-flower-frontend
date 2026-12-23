@@ -17,6 +17,7 @@ export default function Sale() {
     const pageSize = Number(params.get("page_size") || 14);
     const category = categories.find((item) => String(item.id) === categoryId);
     const heading = params.get("offer") === "true" ? "Special Offers"
+        : params.get("brand") ? "Shop by Brand"
         : section === "trending_now" ? "Trending Now"
         : section === "just_for_you" ? "Just For You"
         : params.get("sort") === "new" ? "New Arrivals"

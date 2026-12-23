@@ -5,6 +5,8 @@ import VelvetCollections from "../../components/VelvetCollections";
 import VelvetStory from "../../components/VelvetStory";
 import DirhamAmount from "../../components/DirhamAmount";
 import QuickAdd from "../../components/QuickAdd";
+import VelvetBrands from "../../components/VelvetBrands";
+import ContactUs from "../../components/Contact";
 import { useRecentlyViewed } from "../../utils/recentlyViewed";
 import Homepage_Query from "./queries/Homepage_Query";
 import { getHomepageProductPricing } from "./utils/productPricing";
@@ -123,6 +125,8 @@ export default function Home() {
             <FeaturedProducts section={data?.just_for_you} title="Just For You" eyebrow="Selected for you" viewAllTo="/shop?section=just_for_you" />
             <VelvetStory />
             <FeaturedProducts section={recentlyViewed} title="Recently Viewed" eyebrow="Your browsing history" />
+            <VelvetBrands brands={data?.shop_by_brand} />
+            <ContactUs embedded />
         </main>
     );
 }
