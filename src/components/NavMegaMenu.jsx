@@ -16,15 +16,10 @@ function categoryPath(category, subcategory) {
 }
 
 function collectionTiles(categories) {
-    return categories.flatMap((category) => {
-        const children = Array.isArray(category.subcategories) ? category.subcategories : [];
-        if (!children.length) return [{ id: `category-${category.id}`, name: category.name, image: category.image, path: categoryPath(category) }];
-        return children.map((child) => ({
-            id: `subcategory-${child.id}`, name: child.name,
-            image: child.menu_image || child.image || category.image,
-            path: categoryPath(category, child),
-        }));
-    });
+    return categories.map((category) => ({
+        id: `category-${category.id}`, name: category.name, image: category.image,
+        path: categoryPath(category),
+    }));
 }
 
 export default function NavMegaMenu({ type, categories, loading, error, onNavigate, mobile = false }) {
