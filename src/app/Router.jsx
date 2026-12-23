@@ -7,6 +7,8 @@ import Wishlist from '../features/wishlist/page/Wishlist'
 import Offer_poster from '../hooks/offers/page/Offer_poster'
 import OrderDashboard from '../features/Dasboard/page/OrderDashboard'
 import About from '../features/About/page/About'
+import ContactUs from '../components/Contact'
+import VelvetCollections from '../components/VelvetCollections'
 import Profile from '../features/Profile/page/Profile'
 
 import MyOrder from '../features/myOrders/page/My_orders'
@@ -153,7 +155,8 @@ function Router() {
                     path="/payment-success"
                     element={<PaymentSuccess />}
                 />
-                <Route path='contact' element={<Navigate to="/#contact" replace />} />
+                <Route path="collections" element={<main className="velvet-inner-page"><VelvetCollections fullPage /></main>} />
+                <Route path="contact" element={<ContactUs />} />
 
             </Routes>
 

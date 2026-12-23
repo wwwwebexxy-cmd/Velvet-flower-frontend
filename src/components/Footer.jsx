@@ -1,57 +1,47 @@
-import "./../Footer.css";
-import navbarLogo from "../assets/easytime/easy-time-wordmark-transparent.png";
 import { Link } from "react-router-dom";
-import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
-import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, MAP_URL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
-import { SHOP_CATEGORIES, getShopCategoryHref } from "../config/easyTime";
-import ShopBy_categoryQuery from "../features/shop_by_category/queries/ShopBy_categoryQuery";
+import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
+import { COMPANY_NAME, CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, MAP_URL, SOCIAL_LINKS, WHATSAPP_NUMBER } from "../config/contact";
+import VelvetLogo from "./VelvetLogo";
 
-function Footer() {
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Easy Time Curtains & Blinds, I would like to know more.")}`;
-    const { data: rawCategories } = ShopBy_categoryQuery();
-    const categories = Array.isArray(rawCategories) ? rawCategories : [];
+const socialIcons = { Instagram: FaInstagram, Facebook: FaFacebookF, YouTube: FaYoutube };
 
+export default function Footer() {
     return (
-        <footer className="footer easytime-footer">
-            <div className="footer-container">
-                <div className="footer-column brand easytime-footer-brand">
-                    <Link to="/" aria-label="Easy Time Curtains & Blinds home" className="easytime-footer-logo-link"><img src={navbarLogo} alt="Easy Time Curtains & Blinds" className="footer-logo" /></Link>
-                    <p>Made to measure. Made for your home.</p>
-                    <div className="easytime-footer-socials">
-                        <a className="easytime-social-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
-                        <a className="easytime-social-facebook" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
-                    </div>
+        <footer className="velvet-footer">
+            <div className="velvet-footer-grid">
+                <div className="velvet-footer-brand">
+                    <VelvetLogo />
+                    <p>Flowers and plants for life’s special moments in Dubai.</p>
+                    {SOCIAL_LINKS.length > 0 && <div className="velvet-socials">
+                        {SOCIAL_LINKS.map(({ name, url }) => {
+                            const Icon = socialIcons[name];
+                            return <a href={url} key={name} aria-label={name} target="_blank" rel="noopener noreferrer"><Icon /></a>;
+                        })}
+                    </div>}
                 </div>
-
-                <div className="footer-column">
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><Link to="/">Home</Link></li>
-                        <li><Link to="/shop">Shop all</Link></li>
-                        <li><Link to="/shop?sort=new">New arrivals</Link></li>
-                        <li><Link to="/about">About Easy Time</Link></li>
-                        <li><Link to="/#contact">Contact</Link></li>
-                    </ul>
+                <div>
+                    <h2>Explore</h2>
+                    <Link to="/shop">Shop all</Link>
+                    <Link to="/collections">Collections</Link>
+                    <Link to="/shop?sort=new">New arrivals</Link>
+                    <Link to="/about">Our story</Link>
                 </div>
-
-                <div className="footer-column">
-                    <h3>Collections</h3>
-                    <ul>{SHOP_CATEGORIES.map((category) => <li key={category.slug}><Link to={getShopCategoryHref(category, categories)}>{category.name}</Link></li>)}</ul>
+                <div>
+                    <h2>Customer care</h2>
+                    <Link to="/contact">Contact us</Link>
+                    <Link to="/profile">My account</Link>
+                    <Link to="/myorders">My orders</Link>
+                    <Link to="/wishlist">Wishlist</Link>
                 </div>
-
-                <div className="footer-column contact easytime-footer-contact">
-                    <h3>Let&apos;s connect</h3>
-                    <ul>
-                        <li><FaPhoneAlt aria-hidden="true" /><a href={`tel:+${CONTACT_PHONE_NUMBER}`}>{CONTACT_PHONE_DISPLAY}</a></li>
-                        <li><FaWhatsapp aria-hidden="true" /><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY_NUMBER}</a></li>
-                        <li><FaEnvelope aria-hidden="true" /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
-                        <li><FaMapMarkerAlt aria-hidden="true" /><a href={MAP_URL} target="_blank" rel="noopener noreferrer">{CONTACT_ADDRESS}</a></li>
-                    </ul>
+                <div>
+                    <h2>Visit &amp; connect</h2>
+                    <a href={MAP_URL} target="_blank" rel="noopener noreferrer">{CONTACT_ADDRESS}</a>
+                    <a href={`tel:+${CONTACT_PHONE_NUMBER}`}>{CONTACT_PHONE_DISPLAY}</a>
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                    <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 </div>
             </div>
-            <div className="copyright">© {new Date().getFullYear()} Easy Time Curtains &amp; Blinds. All rights reserved.</div>
+            <div className="velvet-footer-bottom">© {new Date().getFullYear()} {COMPANY_NAME}. All rights reserved.</div>
         </footer>
     );
 }
-
-export default Footer;

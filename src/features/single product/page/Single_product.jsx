@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { rememberProduct } from "../../../utils/recentlyViewed";
 import { useQuery } from "@tanstack/react-query";
 import "../style/Single_product.css";
 import {
@@ -16,7 +17,7 @@ import { addToCart_Post } from "../api/AddToCart_Api";
 import RelatedProductsModal from "../components/RelatedProductsModal";
 import { relatedProductsFromResponse } from "../components/relatedProducts";
 import { relatedProductsGet } from "../../sale/api/ProductApi";
-import livingRoomImage from "../../../assets/easytime/living-room.webp";
+import flowerImage from "../../../assets/velvet/flower-3.jpg";
 
 import WishlistQuery from "../../wishlist/queries/WishlistQuery";
 import {
@@ -305,6 +306,10 @@ function Single_product() {
     const couponRequestPending = useRef(false);
 
     const productId = data?.id || id;
+
+    useEffect(() => {
+        if (!isLoading && !error && data?.id) rememberProduct(data.id);
+    }, [isLoading, error, data?.id]);
 
     useEffect(() => {
         if (isLoading || error || !data?.id) return;
@@ -632,8 +637,8 @@ function Single_product() {
         const selectedImage = activeImage
             || selectedVariant.images?.find((image) => image.is_primary)?.image
             || selectedVariant.images?.[0]?.image;
-        const imageUrl = selectedImage ? getImageUrl(selectedImage) : new URL(livingRoomImage, window.location.origin).href;
-        const description = (descriptionText || `Discover ${productHeading} at Easy Time Curtains & Blinds.`)
+        const imageUrl = selectedImage ? getImageUrl(selectedImage) : new URL(flowerImage, window.location.origin).href;
+        const description = (descriptionText || `Discover ${productHeading} at Velvet Flowers.`)
             .replace(/\s+/g, " ")
             .slice(0, 200);
         const url = new URL(
@@ -647,7 +652,7 @@ function Single_product() {
         ).href;
 
         return updateProductMetadata({
-            title: `${productHeading} | Easy Time Curtains & Blinds`,
+            title: `${productHeading} | Velvet Flowers`,
             description,
             url,
             image: imageUrl,
@@ -865,8 +870,8 @@ function Single_product() {
             storage: selectedStorageLabel,
         });
         const shareUrl = new URL(sharePath, window.location.origin).href;
-        const shareTitle = `${productHeading} | Easy Time Curtains & Blinds`;
-        const shareText = `Discover ${productHeading} at Easy Time Curtains & Blinds.`;
+        const shareTitle = `${productHeading} | Velvet Flowers`;
+        const shareText = `Discover ${productHeading} at Velvet Flowers.`;
 
         try {
             if (typeof navigator !== "undefined" && typeof navigator.share === "function") {

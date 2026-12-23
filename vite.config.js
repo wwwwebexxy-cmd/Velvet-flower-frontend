@@ -4,8 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  // Keep local development connected to the Easy Time backend by
-  // default. Deployments do not use Vite's dev-server proxy.
+  // Forward local API requests to Django.
   const devApiTarget = env.VITE_DEV_API_PROXY_TARGET || 'http://127.0.0.1:8000'
   const server = {}
 

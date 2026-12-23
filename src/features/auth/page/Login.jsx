@@ -145,7 +145,7 @@ function Login() {
 
                         <h1>Welcome Back</h1>
 
-                        <p>Sign in to your Easy Time account and continue exploring our collections.</p>
+                        <p>Sign in to your Velvet Flowers account and continue exploring our collections.</p>
 
                         {errorMessage && <p className="admin-login-error" role="alert">{errorMessage}</p>}
 

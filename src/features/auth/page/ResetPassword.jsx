@@ -83,7 +83,7 @@ function ResetPassword() {
                     <h1>Reset Password</h1>
 
                     <p>
-                        Create a strong new password to secure your Easy Time account.
+                        Create a strong new password to secure your Velvet Flowers account.
                     </p>
 
                 </div>

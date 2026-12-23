@@ -112,7 +112,7 @@ const Invoice = () => {
                     <div className="invoice-company">
 
                         <h1>
-                            Easy Time Curtains &amp; Blinds
+                            Velvet Flower and Plants Trading LLC
                         </h1>
 
                         <p>
@@ -411,7 +411,7 @@ const Invoice = () => {
 
                         <p>
                             Thank you for shopping with
-                            <strong> Easy Time Curtains &amp; Blinds </strong>.
+                            <strong> Velvet Flower and Plants Trading LLC </strong>.
                         </p>
 
                         <p>

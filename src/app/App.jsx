@@ -46,7 +46,7 @@ function App() {
         <>
             <ScrollToTop />
 
-            {!isAdminPage && <Navbar />}
+            {!isAdminPage && <Navbar key={location.pathname + location.search} />}
 
             <div style={{ minHeight: 'calc(100vh - 64px)' }}>
                 <Router />

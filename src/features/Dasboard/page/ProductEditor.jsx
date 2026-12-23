@@ -296,19 +296,17 @@ function RelatedProductsSection({ mode, onModeChange, relatedProducts, search, o
 
 function EditorSection({ title, open, onToggle, children }) { return <section className="product-editor-section"><button type="button" className="product-section-heading" onClick={onToggle}><strong>{title}</strong><FiChevronDown className={open ? "section-open" : ""} /></button>{open && <div className="product-section-content">{children}</div>}</section>; }
 function HomepagePlacementField({ value, onChange }) {
-    const selected = Array.isArray(value) ? value[0] || "" : String(value || "").split(",")[0] || "";
-    const chooseSection = (section) => onChange(section ? [section] : []);
+    const selected = Array.isArray(value) ? value : String(value || "").split(",").filter(Boolean);
+    const toggleSection = (section) => onChange(selected.includes(section)
+        ? selected.filter((item) => item !== section)
+        : [...selected, section]);
     return (
         <fieldset className="homepage-placement-field">
             <legend>Homepage placement</legend>
-            <p>New Arrivals picks up recent products automatically. Choose one additional section for this product.</p>
-            <label>
-                <input type="radio" name="homepage-placement" value="" checked={!selected} onChange={() => chooseSection("")} />
-                New Arrivals only
-            </label>
+            <p>New Arrivals picks up recent products automatically. Select additional sections below.</p>
             {homepagePlacementOptions.map((option) => (
                 <label key={option.value}>
-                    <input type="radio" name="homepage-placement" value={option.value} checked={selected === option.value} onChange={() => chooseSection(option.value)} />
+                    <input type="checkbox" value={option.value} checked={selected.includes(option.value)} onChange={() => toggleSection(option.value)} />
                     {option.label}
                 </label>
             ))}

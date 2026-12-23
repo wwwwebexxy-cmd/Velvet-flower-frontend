@@ -612,15 +612,23 @@
     }
 }
 
-/* Easy Time catalogue density: five generous cards on laptops, three on
-   tablets and phones, with a taller product photograph. */
+/* Portrait product images with a consistent catalogue width. */
 .products.shop-many-products,
 .products.shop-few-products {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1296px;
+    margin-inline: auto;
 }
 
-@media (max-width: 1200px) {
+.products .product_card { padding: 0; box-shadow: none; }
+.product_card { position: relative; }
+.product-card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 10px; }
+.product-card-link:focus-visible::after { outline: 2px solid #80612c; outline-offset: 3px; }
+.products .product_img { border-radius: 10px; }
+.products .product_info { padding-left: 0; }
+
+@media (max-width: 1000px) {
     .products.shop-many-products,
     .products.shop-few-products {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -631,7 +639,7 @@
 @media (max-width: 640px) {
     .catalog-container { padding: 20px 12px; }
     .products.shop-many-products,
-    .products.shop-few-products { gap: 9px; }
+    .products.shop-few-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .product_card { padding: 4px; border-radius: 5px; }
     .product_img { aspect-ratio: 3 / 4; }
     .product_info { padding: 9px 2px 3px; }

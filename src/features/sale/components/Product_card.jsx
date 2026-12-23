@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import "./../styles/ProductCard.css";
 import { FaHeart } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import QuickAdd from "../../../components/QuickAdd";
 import { Wishlist_post, Wishlist_delete } from "../../wishlist/api/Wishlisht_Api";
 import WishlistQuery from "../../wishlist/queries/WishlistQuery";
 import { getImageUrl } from "../../../utils/imageUrl";
 import showToast from "../../../utils/toast";
-import defaultImage from "../../../assets/easytime/fabric-board.webp";
+import defaultImage from "../../../assets/velvet/flower-15.jpg";
 import { hasAuthSession } from "../../auth/authUtils";
 import DirhamAmount from "../../../components/DirhamAmount";
 import ProductHighlightRail from "../../home/components/ProductHighlightRail";
@@ -194,19 +195,15 @@ function Product_card({ products = [], isLoading, error, page = 1, pageSize = 14
                 : `Save ${configuredDiscountValue ?? savingsPercentage}%`;
             const availability = getAvailability(product, variant, unit);
 
-            const openProduct = () => {
+            const productPath = (() => {
                 const query = new URLSearchParams();
                 if (variant?.id) query.set("variant", String(variant.id));
                 if (unit?.id) query.set("size", String(unit.id));
-                navigate(`${getProductDetailsPath(product)}${query.toString() ? `?${query.toString()}` : ""}`);
-            };
-            const openProductWithKeyboard = (event) => {
-                if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
-                event.preventDefault();
-                openProduct();
-            };
+                return `${getProductDetailsPath(product)}${query.toString() ? `?${query.toString()}` : ""}`;
+            })();
 
-            return <article className="product_card" key={key} role="link" tabIndex={0} aria-label={`View ${product.name || "product"}${variantLabel ? ` in ${variantLabel}` : ""}`} onClick={openProduct} onKeyDown={openProductWithKeyboard}>
+            return <article className="product_card" key={key}>
+                <Link className="product-card-link" to={productPath} aria-label={`View ${product.name || "product"}${variantLabel ? ` in ${variantLabel}` : ""}`}><span className="sr-only">View product</span></Link>
                 <div className="product_img">
                     {(product.marketing_highlights?.length || (hasOffer && showOriginalPrice)) ? (
                         <div className="product-image-topbar">
@@ -216,16 +213,7 @@ function Product_card({ products = [], isLoading, error, page = 1, pageSize = 14
                     ) : null}
                     <div className="product-image-stage">
                         <img src={image ? getImageUrl(image) : defaultImage} alt={product.name || "Product"} />
-                        <button
-                            type="button"
-                            className="quick-add-bar"
-                            onClick={(event) => {
-                                event.stopPropagation();
-                                openProduct();
-                            }}
-                        >
-                            VIEW PRODUCT
-                        </button>
+                        <QuickAdd product={product} variant={variant} />
                     </div>
                     <button className={`favorite_btn ${isWishlisted ? "active" : ""}`} onClick={(event) => addToWishlist(product, event, variant, unit)} aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}><FaHeart /></button>
                 </div>

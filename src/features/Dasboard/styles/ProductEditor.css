@@ -44,8 +44,8 @@
 .homepage-placement-field label { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 7px 10px; border: 1px solid var(--admin-line); border-radius: 7px; background: #fff; color: var(--admin-ink); font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .16s ease, background-color .16s ease; }
 .homepage-placement-field label:hover,
 .homepage-placement-field label:has(input:checked) { border-color: var(--admin-brand); background: color-mix(in srgb, var(--admin-brand) 7%, white); }
-.homepage-placement-field input[type="radio"] { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: var(--admin-brand); }
-.homepage-placement-field input[type="radio"]:focus-visible { outline: 2px solid var(--admin-brand); outline-offset: 3px; }
+.homepage-placement-field input[type="checkbox"] { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: var(--admin-brand); }
+.homepage-placement-field input[type="checkbox"]:focus-visible { outline: 2px solid var(--admin-brand); outline-offset: 3px; }
 .product-editor-page .admin-back-link:hover { border-color: #eaa34d; background: #F3E7D8; color: var(--admin-brand-dark); transform: translateX(-2px); }
 @media (max-width: 760px) { .product-view-toolbar { flex-direction: column; } .product-view-grid { grid-template-columns: 1fr; } }
 

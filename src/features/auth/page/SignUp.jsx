@@ -151,7 +151,7 @@ function Signup() {
 
                         <h1>Create Account</h1>
 
-                        <p>Create your Easy Time account and explore our home collections.</p>
+                        <p>Create your Velvet Flowers account and explore our floral collections.</p>
 
                     </div>
 

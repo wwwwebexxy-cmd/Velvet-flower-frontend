@@ -1,118 +1,110 @@
-import { useMemo } from 'react'
-import '../styles/Sale_page.css'
-import Product_card from '../components/Product_card'
-import Product_Query from '../queries/Product_Query'
-import { useSearchParams } from 'react-router-dom'
-import ShopBy_categoryQuery from '../../shop_by_category/queries/ShopBy_categoryQuery'
-import { SHOP_CATEGORIES } from '../../../config/easyTime'
+import { Link, useSearchParams } from "react-router-dom";
+import { FiSearch } from "react-icons/fi";
+import { FaSeedling } from "react-icons/fa";
+import Product_card from "../components/Product_card";
+import Product_Query from "../queries/Product_Query";
+import ShopBy_categoryQuery from "../../shop_by_category/queries/ShopBy_categoryQuery";
 
-function Sale() {
-    const { data: rawCategories } = ShopBy_categoryQuery()
-    const categories = useMemo(
-        () => (Array.isArray(rawCategories) ? rawCategories : []),
-        [rawCategories]
-    )
-    const [searchParams, setSearchParams] = useSearchParams()
-    const page = Number(searchParams.get('page') || 1)
-    const pageSize = Number(searchParams.get('page_size') || 14)
-    const categoryId = searchParams.get('category') || ''
-    const subcategoryId = searchParams.get('subcategory') || ''
-    const searchTerm = searchParams.get('search') || ''
-    const isOfferPage = searchParams.get('offer') === 'true'
-    const isNewArrivals = searchParams.get('sort') === 'new'
-    const selectedCategory = categories.find((category) => String(category.id) === categoryId)
-        || categories.find((category) => category.subcategories?.some((subcategory) => String(subcategory.id) === subcategoryId))
-        || null
-    const selectedShopCategory = SHOP_CATEGORIES.find((category) => category.search === searchTerm)
-    const categoryName = selectedCategory?.name || selectedShopCategory?.name
-    const heading = isOfferPage
-        ? 'Special Offers'
-        : isNewArrivals
-            ? 'New Arrivals'
-            : categoryName
-                ? `${categoryName} Collection`
-                : 'Collections'
-    const description = isOfferPage
-        ? 'Discover selected pieces for your home at special prices.'
-        : isNewArrivals
-            ? 'Explore the latest additions to our collections.'
-            : selectedShopCategory?.description || 'Explore curtains, blinds, fabrics, carpets, upholstery and more for your space.'
+export default function Sale() {
+    const [params, setParams] = useSearchParams();
+    const { data: rawCategories } = ShopBy_categoryQuery();
+    const categories = Array.isArray(rawCategories) ? rawCategories : [];
+    const search = params.get("search") || "";
+    const categoryId = params.get("category") || "";
+    const subcategoryId = params.get("subcategory") || "";
+    const section = params.get("section");
+    const page = Number(params.get("page") || 1);
+    const pageSize = Number(params.get("page_size") || 14);
+    const category = categories.find((item) => String(item.id) === categoryId);
+    const heading = params.get("offer") === "true" ? "Special Offers"
+        : section === "trending_now" ? "Trending Now"
+        : section === "just_for_you" ? "Just For You"
+        : params.get("sort") === "new" ? "New Arrivals"
+        : category?.name || (search ? `${search.charAt(0).toUpperCase()}${search.slice(1)} Collection` : "Shop Flowers & Plants");
+    const { data, isLoading, error, refetch } = Product_Query({
+        ...Object.fromEntries(params.entries()), page, page_size: pageSize,
+    });
+    const products = data?.results || [];
 
-    const filter = { ...Object.fromEntries(searchParams.entries()), page, page_size: pageSize }
-    const { data, isLoading, error } = Product_Query(filter)
-    const products = data?.results || []
-
-    const updateFilter = (key, value) => {
-        const next = new URLSearchParams(searchParams)
-        next.delete('page')
-        next.delete('search')
-        next.delete('offer')
-        if (key === 'category') {
-            next.delete('subcategory')
+    function update(key, value) {
+        const next = new URLSearchParams(params);
+        next.delete("page");
+        if (key === "category") {
+            next.delete("subcategory");
+            next.delete("search");
         }
-        if (value) next.set(key, value)
-        else next.delete(key)
-        setSearchParams(next)
+        if (key === "search") {
+            next.delete("category");
+            next.delete("subcategory");
+        }
+        if (value) next.set(key, value);
+        else next.delete(key);
+        setParams(next);
+    }
+
+    function submitSearch(event) {
+        event.preventDefault();
+        update("search", new FormData(event.currentTarget).get("search").trim());
     }
 
     return (
-        <div className="salePage-main">
-            <div className="page_header">
-                <div className="page_head">
-                    <h1 className="page_title">{heading}</h1>
-                    <p className="title_description">{description}</p>
-                </div>
-
-                <div className="shop-filter-controls">
-                    <label className="shop-filter-field">
-                        <span>Filter by category</span>
-                        <select
-                            aria-label="Filter products by category"
-                            value={categoryId || selectedCategory?.id || ''}
-                            onChange={(event) => updateFilter('category', event.target.value)}
-                        >
+        <main className="velvet-shop">
+            <section className="velvet-page-intro">
+                <span className="velvet-kicker">Velvet Flowers</span>
+                <h1>{heading}</h1>
+                <p>Explore flowers, arrangements and plants for every occasion.</p>
+            </section>
+            <div className="velvet-shop-content">
+                <nav className="velvet-breadcrumb" aria-label="Breadcrumb">
+                    <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/shop">Shop</Link>
+                    {(search || category || params.get("sort") === "new") && <><span aria-hidden="true">/</span><span>{heading}</span></>}
+                </nav>
+                <div className="velvet-shop-filters">
+                    <form key={search} onSubmit={submitSearch} role="search" className="velvet-shop-search">
+                        <label className="sr-only" htmlFor="shop-search">Search products</label>
+                        <input id="shop-search" name="search" defaultValue={search} placeholder="Search flowers and plants" />
+                        <button type="submit" aria-label="Search"><FiSearch /></button>
+                    </form>
+                    <label>Category
+                        <select value={categoryId} onChange={(event) => update("category", event.target.value)}>
                             <option value="">All categories</option>
-                            {categories.map((category) => (
-                                <option key={category.id} value={category.id}>{category.name}</option>
-                            ))}
+                            {categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
                         </select>
                     </label>
-                    {selectedCategory?.subcategories?.length > 0 && (
-                        <label className="shop-filter-field">
-                            <span>Subcategory</span>
-                            <select
-                                aria-label="Filter products by subcategory"
-                                value={subcategoryId}
-                                onChange={(event) => updateFilter('subcategory', event.target.value)}
-                            >
-                                <option value="">All {selectedCategory.name}</option>
-                                {selectedCategory.subcategories.map((subcategory) => (
-                                    <option key={subcategory.id} value={subcategory.id}>{subcategory.name}</option>
-                                ))}
-                            </select>
-                        </label>
-                    )}
+                    {category?.subcategories?.length > 0 && <label>Subcategory
+                        <select value={subcategoryId} onChange={(event) => update("subcategory", event.target.value)}>
+                            <option value="">All {category.name}</option>
+                            {category.subcategories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                        </select>
+                    </label>}
+                    <label>Sort by
+                        <select value={params.get("sort") || ""} onChange={(event) => update("sort", event.target.value)}>
+                            <option value="">Recommended</option>
+                            <option value="new">New arrivals</option>
+                            <option value="price_low">Price low to high</option>
+                            <option value="price_high">Price high to low</option>
+                        </select>
+                    </label>
                 </div>
+                {isLoading ? <p className="velvet-shop-status" role="status">Loading flowers and plants…</p>
+                    : error ? <div className="velvet-shop-empty" role="alert"><h2>Unable to load the collection</h2><button className="velvet-button" onClick={() => refetch()}>Try again</button></div>
+                    : !products.length ? <div className="velvet-shop-empty">
+                        <FaSeedling aria-hidden="true" />
+                        <h2>No products found</h2>
+                        <p>Explore another collection or clear your filters to see all products.</p>
+                        <Link className="velvet-button" to="/shop">View all products</Link>
+                        <Link className="velvet-text-link" to="/collections">Browse collections ↗</Link>
+                    </div>
+                    : <>
+                        <p className="velvet-shop-count">{data?.count ?? products.length} products</p>
+                        <Product_card products={products} page={page} pageSize={pageSize} count={data?.count} expandVariants
+                            onPageChange={(nextPage) => {
+                                const next = new URLSearchParams(params);
+                                next.set("page", String(nextPage));
+                                setParams(next);
+                            }} />
+                    </>}
             </div>
-
-            <div className="shop_page">
-                <Product_card
-                    products={products}
-                    isLoading={isLoading}
-                    error={error}
-                    page={page}
-                    pageSize={pageSize}
-                    count={data?.count}
-                    expandVariants
-                    onPageChange={(nextPage) => {
-                        const next = new URLSearchParams(searchParams)
-                        next.set('page', String(nextPage))
-                        setSearchParams(next)
-                    }}
-                />
-            </div>
-        </div>
-    )
+        </main>
+    );
 }
-
-export default Sale

@@ -54,7 +54,7 @@ export const prodectGet = async (filter = {}) => {
 
     const endpoint = filter.search
         ? "search-products/"
-        : filter.subcategory
+        : filter.subcategory || filter.section
             ? "products/"
             : filter.category
             ? `category-products/${filter.category}/`
@@ -62,7 +62,7 @@ export const prodectGet = async (filter = {}) => {
     const params = { ...filter };
     // The category-products endpoint does not apply a subcategory query. Use
     // products/ for combined filters and keep both values in the request.
-    if (!filter.subcategory) delete params.category;
+    if (!filter.search && !filter.subcategory && !filter.section) delete params.category;
     response = await client.get(endpoint, { params });
 
     return normalizeProductPage(response.data);

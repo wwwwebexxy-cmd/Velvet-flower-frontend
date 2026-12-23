@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import "./../index.css";
 import App from "./App.jsx";
 import "./../brandTheme.css";
+import "./../velvet.css";
 import { GOOGLE_CLIENT_ID } from "../features/auth/googleConfig";
 
 const clientQuery = new QueryClient();
