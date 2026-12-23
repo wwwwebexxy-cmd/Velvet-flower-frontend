@@ -356,12 +356,30 @@ body { background: var(--velvet-paper); color: var(--velvet-ink); }
 .velvet-product-title { color: inherit; text-decoration: none; }
 .velvet-product img { width: 100%; height: 100%; object-fit: cover; }
 .velvet-product h3 { margin: 12px 0 4px; font: 500 25px/1.1 var(--velvet-serif); }
-.velvet-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 20px; max-width: 1296px; }
-.velvet-brand-card { display: flex; flex-direction: column; gap: 10px; color: var(--velvet-ink); text-decoration: none; }
-.velvet-brand-image { display: grid; place-items: center; aspect-ratio: 5 / 4; background: #080807; color: var(--velvet-gold); border-radius: 10px; overflow: hidden; }
-.velvet-brand-image img { width: 100%; height: 100%; object-fit: contain; }
-.velvet-brand-card > strong { font: 500 25px/1.15 var(--velvet-serif); }
-.velvet-brand-card:hover > strong { color: var(--velvet-gold-dark); }
+.velvet-brands { background: #f0e8d9; border-block: 1px solid var(--velvet-line); }
+.velvet-brands-inner { max-width: 1400px; margin: 0 auto; padding: clamp(38px, 5vw, 76px) clamp(20px, 5.5vw, 88px); }
+.velvet-brands-heading { margin-bottom: clamp(22px, 3vw, 42px); }
+.velvet-brands-heading h2 { margin: 8px 0; font: 400 clamp(42px, 4.5vw, 72px)/1 var(--velvet-serif); letter-spacing: -.035em; }
+.velvet-brands-heading p { margin: 0; color: var(--velvet-muted); line-height: 1.6; }
+.velvet-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr)); gap: 20px; }
+.velvet-brand-card { display: flex; flex-direction: column; color: var(--velvet-ink); text-decoration: none; background: var(--velvet-paper); border: 1px solid #d8c9ad; border-radius: 10px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.velvet-brand-image { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 12px; background: var(--velvet-black); color: var(--velvet-gold); border-bottom: 2px solid var(--velvet-gold); overflow: hidden; }
+.velvet-brand-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.velvet-brand-image > span { font: 400 clamp(48px, 5vw, 76px)/1 var(--velvet-serif); }
+.velvet-brand-info { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 18px 20px; flex: 1; }
+.velvet-brand-info strong { font: 500 29px/1.1 var(--velvet-serif); }
+.velvet-brand-count { color: var(--velvet-muted); font-size: 14px; }
+.velvet-brand-action { display: inline-flex; align-items: center; gap: 7px; margin-top: 9px; color: var(--velvet-gold-dark); font-size: 13px; font-weight: 600; }
+.velvet-brand-card:hover, .velvet-brand-card:focus-visible { border-color: var(--velvet-gold-dark); box-shadow: 0 5px 18px rgba(64, 43, 15, .12); }
+@media (min-width: 700px) {
+    .velvet-brand-grid.is-single { display: block; }
+    .velvet-brand-grid.is-single .velvet-brand-card { display: grid; grid-template-columns: minmax(220px, 38%) 1fr; }
+    .velvet-brand-grid.is-single .velvet-brand-image { aspect-ratio: auto; min-height: 230px; padding: 20px; border-bottom: 0; border-right: 2px solid var(--velvet-gold); }
+    .velvet-brand-grid.is-single .velvet-brand-image img { width: 100%; height: 190px; }
+    .velvet-brand-grid.is-single .velvet-brand-info { justify-content: center; padding: clamp(24px, 4vw, 64px); }
+    .velvet-brand-grid.is-single .velvet-brand-info strong { font-size: clamp(36px, 3.5vw, 56px); }
+    .velvet-brand-grid.is-single .velvet-brand-action { padding: 9px 14px; border: 1px solid #c6ae7c; border-radius: 3px; }
+}
 .velvet-home-contact { scroll-margin-top: 118px; background: #f0e8d9; padding-top: clamp(36px, 5vw, 76px); }
 .velvet-home-contact-heading { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 5.5vw, 88px); }
 .velvet-home-contact-heading h2 { margin: 7px 0; font-size: clamp(40px, 4.5vw, 72px); line-height: 1; }
@@ -430,7 +448,12 @@ body { background: var(--velvet-paper); color: var(--velvet-ink); }
 .velvet-contact-links a { display: flex; gap: 12px; align-items: center; text-decoration: none; }
 .velvet-contact-links svg { color: var(--velvet-gold-dark); flex: 0 0 auto; }
 .velvet-contact-form { display: grid; gap: 10px; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--velvet-line); background: #fffaf2; }
-.velvet-contact-form input, .velvet-contact-form textarea {
+.velvet-contact-form h2 { margin: 0; font-size: clamp(30px, 3vw, 48px); line-height: 1.1; }
+.velvet-contact-form p { margin: 0 0 8px; }
+.velvet-contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.velvet-contact-form label { display: grid; gap: 6px; min-width: 0; font-size: 14px; }
+.velvet-contact-form input, .velvet-contact-form textarea, .velvet-contact-form select {
+    min-width: 0;
     width: 100%;
     padding: 12px;
     border: 1px solid #bdb09b;
@@ -438,6 +461,9 @@ body { background: var(--velvet-paper); color: var(--velvet-ink); }
     background: white;
     color: var(--velvet-ink);
     font: inherit;
+}
+@media (max-width: 600px) {
+    .velvet-contact-fields { grid-template-columns: 1fr; }
 }
 .velvet-contact-form .velvet-button { justify-self: start; margin-top: 8px; }
 .velvet-shop .velvet-page-intro { padding: clamp(36px, 5vw, 76px) 20px; }

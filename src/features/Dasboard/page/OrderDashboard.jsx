@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { FiActivity, FiArchive, FiBox, FiChevronDown, FiClipboard, FiCopy, FiCreditCard, FiDownload, FiEdit3, FiEye, FiGrid, FiImage, FiLayers, FiLogOut, FiMenu, FiPackage, FiPlus, FiPower, FiRefreshCw, FiSettings, FiShield, FiShoppingBag, FiTag, FiToggleLeft, FiToggleRight, FiTrash2, FiTruck, FiUsers, FiX } from "react-icons/fi";
@@ -31,9 +32,9 @@ import "../styles/VariantResponsive.css";
 const resources = {
     users: { label: "Users", group: "Customers", fields: ["email", "password", "first_name", "last_name", "role", "is_staff", "is_active"], columns: ["email", "first_name", "last_name", "role", "last_login", "is_active"] },
     categories: { label: "Categories", group: "Catalog", fields: ["name", "image", "is_active"], columns: ["name", "image", "is_active"] },
-    subcategories: { label: "Subcategories", group: "Catalog", fields: ["category", "name", "image", "is_active"], columns: ["id", "category", "name", "image", "is_active"] },
+    subcategories: { label: "Subcategories", group: "Catalog", fields: ["category", "name", "is_active"], columns: ["id", "category", "name", "is_active"] },
     offers: { label: "Offers", group: "Catalog", fields: ["title", "description", "image", "discount_type", "discount_percentage", "fixed_amount", "start_date", "end_date", "is_active", "products", "variants"], columns: ["title", "products", "variants", "discount_type", "discount_value", "start_date", "end_date", "is_active"] },
-    brands: { label: "Brands", itemLabel: "Brand", group: "Catalog", fields: ["name"], columns: ["name"] },
+    brands: { label: "Brands", itemLabel: "Brand", group: "Catalog", fields: ["name", "logo", "is_active"], columns: ["name", "logo", "is_active"] },
     colors: { label: "Colors", group: "Catalog", fields: ["name", "code"], columns: ["name", "code"] },
     "unit-types": { label: "Unit Types", group: "Catalog", fields: ["name"], columns: ["name"] },
     units: { label: "Units", group: "Catalog", fields: ["unit_type", "name"], columns: ["unit_type", "name"] },
@@ -161,7 +162,7 @@ function fieldsFromSchema(schema, resource) {
         if (resource === "brands" && name === "slug") return false;
         if (resource === "users" && ["last_login", "date_joined", "groups", "user_permissions"].includes(name)) return false;
         if (resource === "categories" && !["name", "image", "is_active"].includes(name)) return false;
-        if (resource === "subcategories" && !["category", "name", "image", "is_active"].includes(name)) return false;
+        if (resource === "subcategories" && !["category", "name", "is_active"].includes(name)) return false;
         if (resource === "unit-types" && name !== "name") return false;
         if (resource === "units" && !["unit_type", "name"].includes(name)) return false;
         if (resource === "product-variants" && !["product", "color", "sku", "price_type", "price", "stock"].includes(name)) return false;
@@ -199,7 +200,7 @@ function displayValue(row, key, references = []) {
         const reference = references.find((item) => String(recordId(item)) === String(value?.id ?? value));
         return reference ? recordLabel(reference) : recordLabel(value);
     }
-    if (key.includes("image")) return typeof value === "string" ? <img className="table-image-thumb" src={getImageUrl(value)} alt="" /> : recordLabel(value);
+    if (key.includes("image") || key.includes("logo")) return typeof value === "string" ? <img className="table-image-thumb" src={getImageUrl(value)} alt="" /> : recordLabel(value);
     if (key === "discount_value") return String(row?.discount_type || "").toUpperCase() === "FIXED" ? <DirhamAmount value={value} /> : `${value}%`;
     if (key.includes("percentage")) return `${value}%`;
     if (key.includes("amount") || key.includes("price") || key.includes("discount_value") || key.includes("shipping_fee") || key.includes("shipping_charge")) return money(value);
@@ -475,6 +476,10 @@ function Overview({ data, loading }) {
 }
 
 function ResourcePage({ resource, schema }) {
+    const queryClient = useQueryClient();
+    const refreshHomepage = () => {
+        if (["brands", "products"].includes(resource)) queryClient.invalidateQueries({ queryKey: ["homepage"] });
+    };
     const config = resources[resource];
     const navigate = useNavigate();
     const [page, setPage] = useState(1);
@@ -591,7 +596,7 @@ function ResourcePage({ resource, schema }) {
     const clearFilters = () => { setSearch(""); setOrdering(defaultOrdering); setStatus(""); setPaymentStatus(""); setDateFrom(""); setDateTo(""); setCouponProduct(""); setCouponCategory(""); setCouponDiscountType(""); setCouponActive(""); setPage(1); };
     const openView = (row) => navigate(`/admin-dashboard/${resource}/${recordId(row)}/view`);
     const openEdit = (row) => navigate(`/admin-dashboard/${resource}/${recordId(row)}/edit`);
-    const addAction = ["products", "offers", "hero-banners", "promo-banners", "hero-side-banners", "coupons", "coupon-usages", "trust-benefits", "product-highlights", "product-messages"].includes(resource) ? () => navigate(`/admin-dashboard/${resource}/new`) : () => setModal({ mode: "create", initialValues: resource === "trust-benefits" ? { is_active: true, display_order: 1 } : {} });
+    const addAction = ["products", "offers", "hero-banners", "promo-banners", "hero-side-banners", "coupons", "coupon-usages", "trust-benefits", "product-highlights", "product-messages"].includes(resource) ? () => navigate(`/admin-dashboard/${resource}/new`) : () => setModal({ mode: "create", initialValues: resource === "trust-benefits" ? { is_active: true, display_order: 1 } : resource === "brands" ? { is_active: true } : {} });
     const toggleCoupon = async (row) => {
         if (togglingId) return;
         const couponId = recordId(row);
@@ -605,7 +610,7 @@ function ResourcePage({ resource, schema }) {
         } finally { setTogglingId(null); }
     };
     const toggleActive = async (row) => { try { await updateResource(resource, recordId(row), { is_active: !row.is_active }); toast.success(`${itemLabel(resource)} ${row.is_active ? "deactivated" : "activated"}`); state.reload(); } catch (error) { toast.error(getErrorMessage(error, `Could not update ${itemLabel(resource).toLowerCase()} status`)); } };
-    const remove = async () => { try { await deleteResource(resource, recordId(deleteTarget)); toast.success(`${itemLabel(resource)} deleted`); setDeleteTarget(null); state.reload(); } catch (error) { toast.error(getErrorMessage(error, "Could not delete record")); } };
+    const remove = async () => { try { await deleteResource(resource, recordId(deleteTarget)); refreshHomepage(); toast.success(`${itemLabel(resource)} deleted`); setDeleteTarget(null); state.reload(); } catch (error) { toast.error(getErrorMessage(error, "Could not delete record")); } };
     const duplicate = async (row) => {
         if (resource !== "products" || duplicatingId) return;
         const sourceId = recordId(row);
@@ -620,7 +625,7 @@ function ResourcePage({ resource, schema }) {
             setDuplicatingId(null);
         }
     };
-    const closeAndReload = () => { setModal(null); state.reload(); };
+    const closeAndReload = () => { refreshHomepage(); setModal(null); state.reload(); };
     const downloadResourceCsv = async () => {
         setExporting(true);
         try {

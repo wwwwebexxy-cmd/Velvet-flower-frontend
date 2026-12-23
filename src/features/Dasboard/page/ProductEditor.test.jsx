@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render as testingRender, screen, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import userEvent from "@testing-library/user-event";
 
 const mocks = vi.hoisted(() => ({
@@ -21,6 +22,11 @@ vi.mock("../services/adminApi", () => ({
 }));
 
 import ProductEditor from "./ProductEditor";
+
+function render(component) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return testingRender(<QueryClientProvider client={client}>{component}</QueryClientProvider>);
+}
 
 const products = [
     { id: 1, name: "Coffee Beans" }, { id: 2, name: "Tea Set" }, { id: 3, name: "Travel Mug" }, { id: 4, name: "Biscuits" }, { id: 5, name: "Current Product" },
